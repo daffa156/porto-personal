@@ -1,0 +1,155 @@
+:root {
+    --bg-color: #0c0c1d;
+    --box-bg: #16162a;
+    --text-white: #ffffff;
+    --text-grey: #b0b0c0;
+    --accent: #6c5ce7;
+    --accent-glow: #a29bfe;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-white);
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+/* --- CONTAINER GALERI --- */
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-auto-rows: minmax(150px, auto);
+    gap: 12px;
+    max-width: 1000px;
+    margin: 0 auto; 
+    grid-auto-flow: dense; 
+}
+
+/* --- STYLE KOTAK (BOX) --- */
+.box {
+    background-color: var(--box-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.box:hover {
+    border-color: var(--accent-glow);
+}
+
+/* --- FOTO --- */
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.photo:hover img { transform: scale(1.05); }
+
+.main-photo .overlay {
+    position: absolute;
+    bottom: 10px; left: 10px;
+    background: rgba(0,0,0,0.6);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem
+}
+
+/* --- UKURAN GRID KHUSUS --- */
+.wide { grid-column: span 2; } 
+.tall { grid-row: span 2; }   
+
+/* --- MUSIK & TOMBOL ACTION --- */
+.music {
+    grid-column: span 2;
+    background: #000;
+    height: 80px;
+    align-self: center;
+}
+
+.hug {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    gap: 15px;
+    cursor: pointer;
+    background: linear-gradient(45deg, var(--accent), #1e1e3f);
+    transition: transform 0.2s;
+}
+.hug .icon { font-size: 2rem; }
+.hug h3 { font-size: 1rem; margin-bottom: 2px; }
+.hug p { font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+.hug:active { transform: scale(0.98); }
+
+/* --- GAME STYLE --- */
+.game-box {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #16162a, #2c0b1e);
+    text-align: center;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+.heart-container {
+    height: 60px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#growing-heart {
+    font-size: 2rem;
+    transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: block;
+}
+
+.game-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.1s;
+}
+
+.game-btn:active { transform: scale(0.9); }
+
+#game-win {
+    flex-direction: column;
+    align-items: center;
+    animation: popUp 0.5s ease;
+}
+
+@keyframes popUp {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- RESPONSIVE HP --- */
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+    .wide, .tall, .music, .hug, .game-box { grid-column: span 1; grid-row: span 1; }
+    .music, .hug, .game-box { grid-column: span 2; } 
+    .tall { grid-row: span 2; }
+}

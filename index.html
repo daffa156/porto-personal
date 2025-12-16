@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header style="text-align: center; margin-bottom: 20px; color: white;">
+        <p style="font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-glow);">Appreciation Post</p>
+        <h1 style="font-size: 2rem;">Isinya Kamu Semua.</h1>
+    </header>
+
+    <div class="gallery-container">
+        
+        <div class="box photo tall main-photo">
+            <img src="foto1.jpg" alt="Foto 1">
+            <div class="overlay">The prettiest view.</div>
+        </div>
+
+        <div class="box photo">
+            <img src="foto2.jpg" alt="Foto 2">
+        </div>
+
+        <div class="box music">
+            <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/3pCt2wRdBDa2kCisIdHWgF?utm_source=generator" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+
+        <div class="box photo wide">
+            <img src="foto3.jpg" alt="Foto 3">
+        </div>
+
+        <div class="box photo">
+            <img src="foto4.jpg" alt="Foto 4">
+        </div>
+
+        <div class="box game-box">
+            <div id="game-start">
+                <div class="heart-container">
+                    <span id="growing-heart">❤️</span>
+                </div>
+                <p id="game-instructions" style="font-size: 0.9rem; color: #ccc;">Penuhin hatinya dong...</p>
+                <button class="game-btn" onclick="tapHeart()">Tap Terus! (<span id="count">0</span>%)</button>
+            </div>
+
+            <div id="game-win" style="display: none;">
+                <h1 style="color: #ff4d6d;">I LOVE YOU!</h1>
+                <div style="font-size: 3rem;">💖</div>
+                <p style="font-size: 0.8rem; margin-top: 10px;">Makasih udah menuhin hati aku.</p>
+            </div>
+        </div>
+
+        <div class="box photo tall">
+            <img src="foto5.jpg" alt="Foto 5">
+        </div>
+
+        <div class="box hug" onclick="rechargeEnergy(this)">
+            <div class="icon">⚡</div>
+            <div class="text">
+                <h3>Lagi Capek?</h3>
+                <p>Klik buat recharge energi.</p>
+            </div>
+        </div>
+        
+        <div class="box photo">
+            <img src="foto6.jpg" alt="Foto 6">
+        </div>
+
+    </div>
+
+    <script>
+        // --- LOGIKA GAME ---
+        let loveMeter = 0;
+        
+        function tapHeart() {
+            loveMeter += 10; // Nambah 10% setiap klik
+            
+            // Update angka
+            document.getElementById('count').innerText = loveMeter;
+            
+            // Update ukuran hati
+            let size = 1 + (loveMeter / 50); 
+            document.getElementById('growing-heart').style.transform = `scale(${size})`;
+
+            // Cek kemenangan
+            if (loveMeter >= 100) {
+                document.getElementById('game-start').style.display = 'none';
+                document.getElementById('game-win').style.display = 'flex';
+                loveMeter = 0; // Reset
+            }
+        }
+
+        // --- LOGIKA RECHARGE ENERGI (Support System) ---
+        function rechargeEnergy(element) {
+            alert("Tarik napas panjang... 😮‍💨\n\nIstirahat bentar ya, jangan terlalu diporsir. Inget, aku bangga sama usaha kamu hari ini. Semangat!");
+            
+            // Ubah tampilan tombol jadi warna kuning/emas (tanda energi terisi)
+            element.style.background = "linear-gradient(45deg, #f1c40f, #f39c12)"; 
+            element.querySelector('.icon').innerText = "🔋";
+            element.querySelector('h3').innerText = "Full Charged!";
+            element.querySelector('p').innerText = "You got this.";
+        }
+    </script>
+</body>
+</html>
